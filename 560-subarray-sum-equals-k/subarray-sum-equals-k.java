@@ -1,9 +1,9 @@
 class Solution {
     public int subarraySum(int[] nums, int k) {
         HashMap<Integer,Integer>map=new HashMap<>();
+        int count=0;
         int prefixsum=0;
         map.put(0,1);
-        int count=0;
         for(int i=0;i<nums.length;i++){
             prefixsum+=nums[i];
             int target=prefixsum-k;
@@ -12,6 +12,6 @@ class Solution {
             }
             map.put(prefixsum,map.getOrDefault(prefixsum,0)+1);
         }
-            return count;
+        return count;
     }
 }
