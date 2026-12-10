@@ -9,12 +9,11 @@ class Solution {
             right = Math.max(hr, right);
         }
 
-        while (left <= right) {
+        while (left < right) {
             int k = left + (right - left) / 2;
 
             if (caneat(piles, h, k)) {
-                // ans = k;
-                right = k - 1;
+                right = k;
             } else {
                 left = k + 1;
             }
